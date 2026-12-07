@@ -6,6 +6,34 @@
     <meta
       content="default-src 'self'; script-src 'self' 'sha256-U9iMT8kzBsSbbCVgTtr0ULd9w+60uxlxakMQ5i81t4c=' 'sha256-vrwN+vSx4PDYoKBInD5uZP9Jb/m/98CAX7b1+sIzwjs=' 'sha256-xYA7EWo4fJpvpNMpM7MR44WnNxXHCaI/M9+/hjTaLmg=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://royalrajasthanroute.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'"
       http-equiv="Content-Security-Policy"
+
+      });
+
+/* 03. GOOGLE SHEETS CONNECTION — ORIGINAL DEPLOYMENT, POST FORMAT AND KEYS
+   Keep this URL and the payload keys unchanged unless the Apps Script changes.
+   The server must return an explicit success acknowledgement after saving.
+   No automatic retries: an uncertain response may already have saved a row. */
+const scriptURL = 'https://script.google.com/macros/s/AKfycbwLDZr2Q7WtgHWpnuGatoJRx3ebtoBaOrQxlrFakpH-jIK4ss9wqyn38-x2GkpC7or5/exec';
+const form = document.getElementById('royalContactForm');
+const btn = document.getElementById('submitBtn');
+const statusBox = document.getElementById('formStatus');
+
+function buildInquiryPayload() {
+  const fields = form.elements;
+  return {
+    travel_dates: fields.namedItem('travelDate').value,
+    full_name: fields.namedItem('name').value,
+    phone_number: fields.namedItem('phone').value,
+    email: fields.namedItem('email').value,
+    tour_type: fields.namedItem('destination').value,
+    travel_categories: fields.namedItem('travelerCategory').value,
+    group_members: fields.namedItem('travelerCategory').value === 'Solo'
+      ? '1' : document.getElementById('groupMembersInput').value,
+    tour_style: fields.namedItem('customTourStyle').value,
+    vehicle_preference: fields.namedItem('vehicleType').value,
+    message: fields.namedItem('message').value
+  };
+}
     />
     <meta content="strict-origin-when-cross-origin" name="referrer" />
     <!-- 02 SEO Metadata -->
