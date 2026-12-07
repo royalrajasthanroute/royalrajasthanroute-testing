@@ -6,7 +6,156 @@
     <meta
       content="default-src 'self'; script-src 'self' 'sha256-U9iMT8kzBsSbbCVgTtr0ULd9w+60uxlxakMQ5i81t4c=' 'sha256-vrwN+vSx4PDYoKBInD5uZP9Jb/m/98CAX7b1+sIzwjs=' 'sha256-xYA7EWo4fJpvpNMpM7MR44WnNxXHCaI/M9+/hjTaLmg=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://royalrajasthanroute.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'"
       http-equiv="Content-Security-Policy"
-    />
+    />  
+     <meta/>  <script>
+/* 01. GROUP SIZE — field names remain compatible with the original sheet */
+function toggleGroupMembers() {
+  const category = document.getElementById('travelerCategory').value;
+  const isGroup = ['Private Group', 'Small Group', 'Large Group'].includes(category);
+  const group = document.getElementById('groupMembersGroup');
+  const input = document.getElementById('groupMembersInput');
+  group.hidden = !isGroup;
+  input.disabled = !isGroup;
+  input.required = isGroup;
+}
+function adjustMembers(amount) {
+  const input = document.getElementById('groupMembersInput');
+  input.value = Math.max(2, Math.min(100, (parseInt(input.value, 10) || 2) + amount));
+}
+document.getElementById('travelerCategory').addEventListener('change', toggleGroupMembers);
+document.querySelectorAll('.member-btn').forEach(button => {
+  button.addEventListener('click', () => adjustMembers(Number(button.dataset.step)));
+});
+
+/* 02. ACCESSIBLE CONFIRMATION */
+const modal = document.getElementById('successModal');
+const modalButton = modal.querySelector('button');
+let previousFocus;
+function showSuccessModal() {
+  previousFocus = document.activeElement;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  modalButton.focus();
+}
+function closeSuccessModal() {
+  if (!modal.classList.contains('active')) return;
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+  if (previousFocus) previousFocus.focus();
+}
+modalButton.addEventListener('click', closeSuccessModal);
+modal.addEventListener('click', event => {
+  if (event.target === modal) closeSuccessModal();
+});
+document.addEventListener('keydown', event => {
+  if (!modal.classList.contains('active')) return;
+  if (event.key === 'Escape') closeSuccessModal();
+  if (event.key === 'Tab') {
+    event.preventDefault();
+    modalButton.focus();
+  }
+});
+
+/* 03. GOOGLE SHEETS CONNECTION — ORIGINAL DEPLOYMENT, POST FORMAT AND KEYS
+   Keep this URL and the payload keys unchanged unless the Apps Script changes.
+   The server must return an explicit success acknowledgement after saving.
+   No automatic retries: an uncertain response may already have saved a row. */
+const scriptURL = 'https://script.google.com/macros/s/AKfycbwLDZr2Q7WtgHWpnuGatoJRx3ebtoBaOrQxlrFakpH-jIK4ss9wqyn38-x2GkpC7or5/exec';
+const form = document.getElementById('royalContactForm');
+const btn = document.getElementById('submitBtn');
+const statusBox = document.getElementById('formStatus');
+
+function buildInquiryPayload() {
+  const fields = form.elements;
+  return {
+    travel_dates: fields.namedItem('travelDate').value,
+    full_name: fields.namedItem('name').value,
+    phone_number: fields.namedItem('phone').value,
+    email: fields.namedItem('email').value,
+    tour_type: fields.namedItem('destination').value,
+    travel_categories: fields.namedItem('travelerCategory').value,
+    group_members: fields.namedItem('travelerCategory').value === 'Solo'
+      ? '1' : document.getElementById('groupMembersInput').value,
+    tour_style: fields.namedItem('customTourStyle').value,
+    vehicle_preference: fields.namedItem('vehicleType').value,
+    message: fields.namedItem('message').value
+  };
+}
+function responseState(text) {
+  const normalized = text.trim().toLowerCase();
+  if (['success', 'ok'].includes(normalized)) return 'success';
+  let data;
+  try { data = JSON.parse(text); } catch { return 'unknown'; }
+  if (!data || typeof data !== 'object') return 'unknown';
+  const state = String(data.result || data.status || '').toLowerCase();
+  if (data.success === false || data.error || ['error', 'failed', 'failure'].includes(state)) return 'error';
+  if (data.success === true || ['success', 'ok'].includes(state)) return 'success';
+  return 'unknown';
+}
+function setFormStatus(message, state) {
+  statusBox.textContent = message;
+  statusBox.dataset.state = state;
+  statusBox.hidden = false;
+}
+
+form.addEventListener('submit', async function (event) {
+  event.preventDefault();
+  if (btn.disabled || !form.reportValidity()) return;
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+  form.setAttribute('aria-busy', 'true');
+  setFormStatus('Sending your travel inquiry. Please keep this page open.', 'sending');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+  try {
+    const response = await fetch(scriptURL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(buildInquiryPayload()),
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error('Server response unavailable');
+    const state = responseState(await response.text());
+    if (state === 'error') {
+      setFormStatus('Your inquiry could not be saved. Your details are still here. Please contact us by phone or WhatsApp for help.', 'error');
+    } else if (state === 'success') {
+      statusBox.hidden = true;
+      form.reset();
+      toggleGroupMembers();
+      showSuccessModal();
+    } else {
+      setFormStatus('Your request was sent, but we could not confirm it was saved. Your details are still here. Please check with us by phone or WhatsApp before sending again.', 'uncertain');
+    }
+  } catch (error) {
+    setFormStatus('We could not confirm delivery. Your details are still here. Please check your connection and contact us by phone or WhatsApp before sending again.', 'uncertain');
+  } finally {
+    clearTimeout(timeout);
+    btn.disabled = false;
+    btn.textContent = 'Submit inquiry';
+    form.removeAttribute('aria-busy');
+  }
+});
+
+/* 04. INITIAL STATE + block past travel dates */
+(function(){const d=new Date();document.getElementById('travelDate').min=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)})();
+btn.disabled = false;
+toggleGroupMembers();
+
+/* 05. FOOTER TOUR LINKS PRE-SELECT THE TOUR TYPE */
+document.querySelectorAll('[data-contact-tour]').forEach(link => {
+  link.addEventListener('click', () => {
+    const select = document.getElementById('destination');
+    select.value = link.dataset.contactTour;
+    setTimeout(() => select.focus({ preventScroll: true }), 400);
+  });
+});
+
+/* 06. BACK TO TOP */
+const topButton = document.getElementById('toTop');
+window.addEventListener('scroll', () => { topButton.hidden = window.scrollY < 600; }, { passive: true });
+topButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+</script>
+  />
     <meta content="strict-origin-when-cross-origin" name="referrer" />
     <!-- 02 SEO Metadata -->
     <title>Contact Royal Rajasthan Route | Jaipur Tour Operator</title>
