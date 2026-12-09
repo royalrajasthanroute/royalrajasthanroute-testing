@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport" />
     <meta
-      content="default-src 'self'; script-src 'self' 'sha256-U9iMT8kzBsSbbCVgTtr0ULd9w+60uxlxakMQ5i81t4c=' 'sha256-76jjQYoZuUd3XWjMJYaHDHKrGS4s7Y2YaR+mnaOoni0=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://royalrajasthanroute.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+      content="default-src 'self'; script-src 'self' 'sha256-7ORmuQcLqbfEjton71Rd7EWZ5xpgdnD39gpnZy1rGfo=' 'sha256-76jjQYoZuUd3XWjMJYaHDHKrGS4s7Y2YaR+mnaOoni0=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://royalrajasthanroute.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'"
       http-equiv="Content-Security-Policy"
     />
     <meta content="strict-origin-when-cross-origin" name="referrer" />
@@ -2009,7 +2009,7 @@
     <!-- 07 Header and Navigation -->
     <header>
       <div class="wrap bar">
-        <a aria-disabled="true" class="brand" data-future-url="/"
+        <a role="link" aria-disabled="true" class="brand" data-future-url="/"
           ><img
             alt="Royal Rajasthan Route logo"
             height="44"
@@ -2018,12 +2018,12 @@
           /><span>Royal Rajasthan Route</span></a
         >
         <nav aria-label="Main navigation">
-          <a aria-current="page" aria-disabled="true" data-future-url="/">Home</a
-          ><a aria-disabled="true" data-future-url="/about">About</a
-          ><a aria-disabled="true" data-future-url="/tour-packages">Tour Packages</a
-          ><a aria-disabled="true" data-future-url="/vans-coaches">Vans &amp; Coaches</a
-          ><a aria-disabled="true" data-future-url="/luxury-cabs">Luxury Cabs</a
-          ><a aria-disabled="true" data-future-url="/contact">Contact</a>
+          <a role="link" aria-current="page" aria-disabled="true" data-future-url="/">Home</a
+          ><a role="link" aria-disabled="true" data-future-url="/about">About</a
+          ><a role="link" aria-disabled="true" data-future-url="/tour-packages">Tour Packages</a
+          ><a role="link" aria-disabled="true" data-future-url="/vans-coaches">Vans &amp; Coaches</a
+          ><a role="link" aria-disabled="true" data-future-url="/luxury-cabs">Luxury Cabs</a
+          ><a role="link" aria-disabled="true" data-future-url="/contact">Contact</a>
         </nav>
       </div>
     </header>
@@ -2153,7 +2153,7 @@
                 <option value="">Select a category first</option>
               </select></label
             >
-            <label>Travel month<select id="mo" name="mo" required=""></select></label>
+            <label>Travel month<select id="mo" name="mo" required=""><option value="">Select month</option></select></label>
             <label>Travel date<input disabled="" id="dd" name="dd" required="" type="date" /></label>
             <label>Adults<input max="500" min="1" name="ad" required="" type="number" value="2" /></label>
             <label>Children (optional)<input max="100" min="0" name="ch" type="number" value="0" /></label>
@@ -2211,7 +2211,7 @@
             </p>
           </div>
         </div>
-        <div aria-label="Featured destinations" aria-roledescription="carousel" class="cf" id="cf"></div>
+        <div role="group" aria-label="Featured destinations" aria-roledescription="carousel" class="cf" id="cf"></div>
         <div class="cf-nav">
           <button aria-label="Previous destination" id="pv" type="button">‹</button>
           <div class="dots" id="dots"></div>
@@ -2222,7 +2222,7 @@
       <section aria-labelledby="d" class="wrap" id="destinations">
         <div class="head">
           <h2 id="d">Explore India by destination</h2>
-          <a aria-disabled="true" data-future-url="/tour-packages">All packages ↗</a>
+          <a role="link" aria-disabled="true" data-future-url="/tour-packages">All packages ↗</a>
         </div>
         <div class="fleet" id="dest" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))">
           <a class="car" data-q="Rajasthan" href="#finder"
@@ -2627,7 +2627,7 @@
               <option value="INR">Indian Rupees (INR ₹)</option>
               <option value="USD">US Dollar (USD $)</option></select
             ><small hidden="" id="fxNote">Approx. USD at ₹90 per $1; final quote in INR.</small></label
-          ><a aria-disabled="true" data-future-url="/tour-packages">All tour packages ↗</a>
+          ><a role="link" aria-disabled="true" data-future-url="/tour-packages">All tour packages ↗</a>
         </div>
         <div class="trips" id="xg">
           <article class="trip">
@@ -3095,7 +3095,7 @@
         <div class="wrap">
           <div class="head">
             <h2 id="b">North India Tours</h2>
-            <a aria-disabled="true" data-future-url="/tour-packages">See all packages ↗</a>
+            <a role="link" aria-disabled="true" data-future-url="/tour-packages">See all packages ↗</a>
           </div>
           <div class="trips" id="trips">
             <article class="trip">
@@ -3324,7 +3324,7 @@
       <section aria-labelledby="f" class="wrap">
         <div class="head">
           <h2 id="f">Choose your ride</h2>
-          <a aria-disabled="true" data-future-url="/vans-coaches">See group transport ↗</a>
+          <a role="link" aria-disabled="true" data-future-url="/vans-coaches">See group transport ↗</a>
         </div>
         <div class="fleet" id="fleet">
           <article class="car">
@@ -3397,22 +3397,18 @@
               <h2 id="v">Watch before you book</h2>
               <p>Check package details on YouTube: Royal Rajasthan Route official channel.</p>
             </div>
-            <a
+            <a role="link"
               aria-disabled="true"
               class="btn yt"
               data-future-url="https://www.youtube.com/@royalrajasthanroute1"
-              rel="noopener noreferrer"
-              target="_blank"
               >Visit our YouTube channel</a
             >
           </div>
           <div class="vrail" id="vrail">
-            <a
+            <a role="link"
               aria-disabled="true"
               class="vc"
               data-future-url="https://www.youtube.com/@royalrajasthanroute1"
-              rel="noopener noreferrer"
-              target="_blank"
               ><div class="ph">
                 <img
                   alt="Rajasthan videos on YouTube"
@@ -3425,12 +3421,10 @@
               </div>
               <h3>Rajasthan</h3>
               <p>Watch package details</p></a
-            ><a
+            ><a role="link"
               aria-disabled="true"
               class="vc"
               data-future-url="https://www.youtube.com/@royalrajasthanroute1"
-              rel="noopener noreferrer"
-              target="_blank"
               ><div class="ph">
                 <img
                   alt="Golden Triangle videos on YouTube"
@@ -3443,12 +3437,10 @@
               </div>
               <h3>Golden Triangle</h3>
               <p>Watch package details</p></a
-            ><a
+            ><a role="link"
               aria-disabled="true"
               class="vc"
               data-future-url="https://www.youtube.com/@royalrajasthanroute1"
-              rel="noopener noreferrer"
-              target="_blank"
               ><div class="ph">
                 <img
                   alt="Spiritual India videos on YouTube"
@@ -3461,12 +3453,10 @@
               </div>
               <h3>Spiritual India</h3>
               <p>Watch package details</p></a
-            ><a
+            ><a role="link"
               aria-disabled="true"
               class="vc"
               data-future-url="https://www.youtube.com/@royalrajasthanroute1"
-              rel="noopener noreferrer"
-              target="_blank"
               ><div class="ph">
                 <img
                   alt="The Himalayas videos on YouTube"
@@ -3479,12 +3469,10 @@
               </div>
               <h3>The Himalayas</h3>
               <p>Watch package details</p></a
-            ><a
+            ><a role="link"
               aria-disabled="true"
               class="vc"
               data-future-url="https://www.youtube.com/@royalrajasthanroute1"
-              rel="noopener noreferrer"
-              target="_blank"
               ><div class="ph">
                 <img
                   alt="Wildlife &amp; Nature videos on YouTube"
@@ -3497,12 +3485,10 @@
               </div>
               <h3>Wildlife &amp; Nature</h3>
               <p>Watch package details</p></a
-            ><a
+            ><a role="link"
               aria-disabled="true"
               class="vc"
               data-future-url="https://www.youtube.com/@royalrajasthanroute1"
-              rel="noopener noreferrer"
-              target="_blank"
               ><div class="ph">
                 <img
                   alt="North India Tours videos on YouTube"
@@ -3666,30 +3652,28 @@
           </div>
           <div>
             <h3>Explore</h3>
-            <a aria-disabled="true" data-future-url="/about">About</a
-            ><a aria-disabled="true" data-future-url="/tour-packages">Tour Packages</a
-            ><a aria-disabled="true" data-future-url="/vans-coaches">Vans &amp; Coaches</a
-            ><a aria-disabled="true" data-future-url="/luxury-cabs">Luxury Cabs</a
-            ><a aria-disabled="true" data-future-url="/contact">Contact</a>
+            <a role="link" aria-disabled="true" data-future-url="/about">About</a
+            ><a role="link" aria-disabled="true" data-future-url="/tour-packages">Tour Packages</a
+            ><a role="link" aria-disabled="true" data-future-url="/vans-coaches">Vans &amp; Coaches</a
+            ><a role="link" aria-disabled="true" data-future-url="/luxury-cabs">Luxury Cabs</a
+            ><a role="link" aria-disabled="true" data-future-url="/contact">Contact</a>
           </div>
           <div>
             <h3>Tours</h3>
-            <a aria-disabled="true" data-future-url="/rajasthan-tour-packages">Rajasthan Tours</a
-            ><a aria-disabled="true" data-future-url="/golden-triangle-tour-packages">Golden Triangle Tours</a
-            ><a aria-disabled="true" data-future-url="/spiritual-tour-packages">Spiritual Tours</a
-            ><a aria-disabled="true" data-future-url="#destinations">Himalayas &amp; Shimla Manali</a
-            ><a aria-disabled="true" data-future-url="#destinations">Wildlife &amp; Nature Tours</a>
+            <a role="link" aria-disabled="true" data-future-url="/rajasthan-tour-packages">Rajasthan Tours</a
+            ><a role="link" aria-disabled="true" data-future-url="/golden-triangle-tour-packages">Golden Triangle Tours</a
+            ><a role="link" aria-disabled="true" data-future-url="/spiritual-tour-packages">Spiritual Tours</a
+            ><a role="link" aria-disabled="true" data-future-url="#destinations">Himalayas &amp; Shimla Manali</a
+            ><a role="link" aria-disabled="true" data-future-url="#destinations">Wildlife &amp; Nature Tours</a>
           </div>
           <div>
             <h3>Connect</h3>
-            <a aria-disabled="true" data-future-url="tel:+917732966032">+91 7732966032</a
-            ><a aria-disabled="true" data-future-url="mailto:contact@royalrajasthanroute.com"
+            <a role="link" aria-disabled="true" data-future-url="tel:+917732966032">+91 7732966032</a
+            ><a role="link" aria-disabled="true" data-future-url="mailto:contact@royalrajasthanroute.com"
               >contact@royalrajasthanroute.com</a
-            ><a
+            ><a role="link"
               aria-disabled="true"
               data-future-url="https://www.youtube.com/@royalrajasthanroute1"
-              rel="noopener noreferrer"
-              target="_blank"
               >View on YouTube ↗</a
             >
             <p>Jaipur, Rajasthan, India</p>
@@ -3706,7 +3690,7 @@
         ></path>
       </symbol>
     </svg>
-    <a
+    <a role="link"
       aria-label="Chat with Royal Rajasthan Route on WhatsApp"
       class="fwa"
       data-wa="Hello Royal Rajasthan Route, I would like to plan a journey."
